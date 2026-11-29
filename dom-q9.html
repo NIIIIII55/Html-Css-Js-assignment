@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Q9: Form Validation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Registration</h1>
+    <label for="name">Name</label>
+    <input type="text" id="name">
+    <label for="email">Email</label>
+    <input type="text" id="email">
+    <label for="password">Password</label>
+    <input type="password" id="password">
+    <button onclick="validateForm()">Submit</button>
+    <p id="message" class="msg"></p>
+  </main>
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const message = document.getElementById("message");
+      message.className = "msg error";
+
+      if (name === "" || email === "" || password === "") {
+        message.textContent = "All fields must be filled.";
+      } else if (name.length < 3) {
+        message.textContent = "Name must contain at least 3 characters.";
+      } else if (!email.includes("@")) {
+        message.textContent = "Email must contain @.";
+      } else if (password.length < 6) {
+        message.textContent = "Password must contain at least 6 characters.";
+      } else {
+        message.className = "msg ok";
+        message.textContent = "Registration Successful!";
+      }
+    }
+  </script>
+</body>
+</html>

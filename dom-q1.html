@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Q1: Change Text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1 id="heading">Welcome to My Website</h1>
+    <button onclick="changeText()">Change Text</button>
+  </main>
+  <script>
+    function changeText() {
+      document.getElementById("heading").textContent = "Welcome to JavaScript DOM!";
+    }
+  </script>
+</body>
+</html>

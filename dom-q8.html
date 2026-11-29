@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Q8: Remove an Element from a List</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <ul id="studentList">
+      <li>Asha</li>
+      <li>Bikash</li>
+      <li>Chandra</li>
+      <li>Dipesh</li>
+      <li>Elina</li>
+    </ul>
+    <button onclick="removeLast()">Remove Last Student</button>
+    <p id="message" class="msg"></p>
+  </main>
+  <script>
+    function removeLast() {
+      const list = document.getElementById("studentList");
+      const last = list.lastElementChild;
+      if (last) {
+        last.remove();
+      } else {
+        document.getElementById("message").textContent = "The list is already empty.";
+      }
+    }
+  </script>
+</body>
+</html>

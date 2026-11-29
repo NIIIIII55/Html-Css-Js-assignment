@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Q10: Apply Styling</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">JavaScript DOM</h1>
+    <p id="info">The DOM lets JavaScript read and change the content and style of a web page.</p>
+    <button onclick="applyStyling()">Apply Styling</button>
+  </main>
+  <script>
+    function applyStyling() {
+      document.getElementById("title").classList.add("highlight-heading");
+      document.getElementById("info").classList.add("highlight-text");
+    }
+  </script>
+</body>
+</html>

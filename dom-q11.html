@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Q11: Student Management System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card wide">
+    <h1>Student Registration Form</h1>
+    <label for="name">Student Name</label>
+    <input type="text" id="name">
+    <label for="roll">Roll Number</label>
+    <input type="text" id="roll">
+    <label for="section">Section</label>
+    <input type="text" id="section">
+    <label for="age">Age</label>
+    <input type="number" id="age">
+    <label for="address">Address</label>
+    <input type="text" id="address">
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone">
+    <button onclick="addStudent()">Add Student</button>
+    <button class="secondary" onclick="clearForm()">Clear Form</button>
+    <p id="message" class="msg"></p>
+
+    <h2>Student Records</h2>
+    <table>
+      <thead>
+        <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Age</th><th>Address</th><th>Phone</th><th>Action</th></tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+  </main>
+  <script>
+    const fields = ["roll", "name", "section", "age", "address", "phone"];
+
+    function showMessage(text, ok) {
+      const m = document.getElementById("message");
+      m.textContent = text;
+      m.className = "msg " + (ok ? "ok" : "error");
+    }
+
+    function clearForm() {
+      fields.forEach(function (id) { document.getElementById(id).value = ""; });
+    }
+
+    function addStudent() {
+      // 1. Get values
+      const values = fields.map(function (id) {
+        return document.getElementById(id).value.trim();
+      });
+      const [roll, name, section, age, address, phone] = values;
+
+      // 2. All fields filled?
+      if (values.includes("")) {
+        showMessage("Please fill in all fields.", false);
+        return;
+      }
+      // 3 & 4. Validate roll number and age
+      if (roll === "") {
+        showMessage("Roll number cannot be empty.", false);
+        return;
+      }
+      if (Number(age) <= 0) {
+        showMessage("Age must be greater than 0.", false);
+        return;
+      }
+
+      // 5-7. Create row with a Delete button
+      const tr = document.createElement("tr");
+      [roll, name, section, age, address, phone].forEach(function (text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      const actionTd = document.createElement("td");
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Delete";
+      delBtn.className = "danger";
+      // 8. Delete removes this row
+      delBtn.onclick = function () { tr.remove(); };
+      actionTd.appendChild(delBtn);
+      tr.appendChild(actionTd);
+      document.getElementById("records").appendChild(tr);
+
+      // 9 & 10. Clear form, show success
+      clearForm();
+      showMessage("Student added successfully!", true);
+    }
+  </script>
+</body>
+</html>
